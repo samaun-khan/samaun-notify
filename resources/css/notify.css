@@ -1,9 +1,341 @@
- .sn-container{position:fixed;z-index:var(--sn-z,99999);display:flex;flex-direction:column;gap:var(--sn-gap,12px);width:min(390px,calc(100vw - 32px));pointer-events:none}
-.sn-top-left{top:var(--sn-offset,24px);left:var(--sn-offset,24px)}.sn-top-center{top:var(--sn-offset,24px);left:50%;transform:translateX(-50%)}.sn-top-right{top:var(--sn-offset,24px);right:var(--sn-offset,24px)}
-.sn-bottom-left{bottom:var(--sn-offset,24px);left:var(--sn-offset,24px)}.sn-bottom-center{bottom:var(--sn-offset,24px);left:50%;transform:translateX(-50%)}.sn-bottom-right{bottom:var(--sn-offset,24px);right:var(--sn-offset,24px)}
-.sn-toast{--sn-accent:#2563eb;position:relative;display:flex;align-items:flex-start;gap:12px;padding:15px 16px;background:#fff;color:#172033;border:1px solid rgba(15,23,42,.08);border-left:4px solid var(--sn-accent);border-radius:14px;box-shadow:0 12px 38px rgba(15,23,42,.13);font:500 14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;pointer-events:auto;opacity:0;transform:translateY(-8px) scale(.98);transition:opacity .2s ease,transform .2s ease;overflow:hidden}
-.sn-visible{opacity:1;transform:translateY(0) scale(1)}.sn-icon{width:25px;height:25px;flex:0 0 25px;display:grid;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--sn-accent) 12%,white);color:var(--sn-accent);font-weight:800;font-size:15px}
-.sn-content{flex:1;min-width:0}.sn-title{display:block;font-size:14px;font-weight:750;margin:0 0 2px}.sn-message{overflow-wrap:anywhere}.sn-close{border:0;background:transparent;color:#94a3b8;font-size:22px;line-height:1;padding:0 0 0 4px;cursor:pointer}.sn-close:hover{color:#334155}
-.sn-action{display:inline-flex;margin-top:8px;border:0;background:transparent;color:var(--sn-accent);font-weight:750;padding:0;cursor:pointer}.sn-progress{position:absolute;bottom:0;left:0;width:100%;height:3px;background:var(--sn-accent);transform-origin:left;transition-property:transform;transition-timing-function:linear}
-.sn-theme-dark{background:#151c2b;color:#f8fafc;border-color:#293449;box-shadow:0 14px 40px rgba(0,0,0,.35)}.sn-theme-dark .sn-close{color:#94a3b8}.sn-theme-dark .sn-icon{background:color-mix(in srgb,var(--sn-accent) 20%,#151c2b)}
-@media(prefers-reduced-motion:reduce){.sn-toast{transition:none}}
+
+/* =========================================
+   Samaun Notify - Toast Notification
+========================================= */
+
+/* Container */
+.sn-container {
+    position: fixed;
+    z-index: var(--sn-z, 99999);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sn-gap, 12px);
+    width: min(390px, calc(100vw - 32px));
+    pointer-events: none;
+}
+
+/* =========================================
+   Position
+========================================= */
+
+.sn-top-left {
+    top: var(--sn-offset, 24px);
+    left: var(--sn-offset, 24px);
+}
+
+.sn-top-center {
+    top: var(--sn-offset, 24px);
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.sn-top-right {
+    top: var(--sn-offset, 24px);
+    right: var(--sn-offset, 24px);
+}
+
+.sn-bottom-left {
+    bottom: var(--sn-offset, 24px);
+    left: var(--sn-offset, 24px);
+}
+
+.sn-bottom-center {
+    bottom: var(--sn-offset, 24px);
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.sn-bottom-right {
+    bottom: var(--sn-offset, 24px);
+    right: var(--sn-offset, 24px);
+}
+
+/* =========================================
+   Toast Base
+========================================= */
+
+.sn-toast {
+    --sn-accent: #2563eb;
+
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    padding: 15px 16px;
+
+    background: #fff;
+    color: #172033;
+
+    border: 1px solid rgba(15, 23, 42, .08);
+    border-left: 4px solid var(--sn-accent);
+    border-radius: 14px;
+
+    box-shadow: 0 12px 38px rgba(15, 23, 42, .13);
+
+    font: 500 14px/1.5 system-ui, -apple-system, Segoe UI, sans-serif;
+
+    pointer-events: auto;
+    opacity: 0;
+
+    overflow: hidden;
+
+    transition:
+            opacity .35s ease,
+            transform .4s cubic-bezier(.16, 1, .3, 1);
+}
+
+/* =========================================
+   Entry Animation - Top
+========================================= */
+
+.sn-top-left .sn-toast,
+.sn-top-center .sn-toast,
+.sn-top-right .sn-toast {
+    transform: translateY(-45px) scale(.96);
+}
+
+/* =========================================
+   Entry Animation - Bottom
+========================================= */
+
+.sn-bottom-left .sn-toast,
+.sn-bottom-center .sn-toast,
+.sn-bottom-right .sn-toast {
+    transform: translateY(45px) scale(.96);
+}
+
+/* =========================================
+   Visible Animation
+========================================= */
+
+.sn-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* =========================================
+   Exit Animation - Top
+========================================= */
+
+.sn-toast.sn-hiding {
+    opacity: 0;
+    transform: translateY(-30px) scale(.96);
+}
+
+/* Exit Animation - Bottom */
+
+.sn-bottom-left .sn-toast.sn-hiding,
+.sn-bottom-center .sn-toast.sn-hiding,
+.sn-bottom-right .sn-toast.sn-hiding {
+    transform: translateY(30px) scale(.96);
+}
+
+/* =========================================
+   Icon
+========================================= */
+
+.sn-icon {
+    width: 25px;
+    height: 25px;
+    flex: 0 0 25px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+
+    background: color-mix(in srgb, var(--sn-accent) 12%, white);
+    color: var(--sn-accent);
+
+    font-weight: 800;
+    font-size: 15px;
+}
+
+/* =========================================
+   Content
+========================================= */
+
+.sn-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.sn-title {
+    display: block;
+
+    font-size: 14px;
+    font-weight: 750;
+
+    margin: 0 0 2px;
+}
+
+.sn-message {
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   Close Button
+========================================= */
+
+.sn-close {
+    border: 0;
+    background: transparent;
+
+    color: #94a3b8;
+
+    font-size: 22px;
+    line-height: 1;
+
+    padding: 0 0 0 4px;
+
+    cursor: pointer;
+
+    transition: color .2s ease;
+}
+
+.sn-close:hover {
+    color: #334155;
+}
+
+/* =========================================
+   Action Button
+========================================= */
+
+.sn-action {
+    display: inline-flex;
+
+    margin-top: 8px;
+
+    border: 0;
+    background: transparent;
+
+    color: var(--sn-accent);
+
+    font-weight: 750;
+
+    padding: 0;
+
+    cursor: pointer;
+
+    transition: opacity .2s ease;
+}
+
+.sn-action:hover {
+    opacity: .75;
+}
+
+/* =========================================
+   Progress Bar
+========================================= */
+
+.sn-progress {
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 3px;
+
+    background: var(--sn-accent);
+
+    transform: scaleX(1);
+    transform-origin: left;
+
+    transition-property: transform;
+    transition-timing-function: linear;
+}
+
+/* =========================================
+   Notification Types
+========================================= */
+
+.sn-success {
+    --sn-accent: #16a34a;
+}
+
+.sn-error {
+    --sn-accent: #dc2626;
+}
+
+.sn-warning {
+    --sn-accent: #d97706;
+}
+
+.sn-info {
+    --sn-accent: #2563eb;
+}
+
+/* =========================================
+   Dark Theme
+========================================= */
+
+.sn-theme-dark {
+    background: #151c2b;
+    color: #f8fafc;
+
+    border-color: #293449;
+
+    box-shadow: 0 14px 40px rgba(0, 0, 0, .35);
+}
+
+.sn-theme-dark .sn-close {
+    color: #94a3b8;
+}
+
+.sn-theme-dark .sn-close:hover {
+    color: #f8fafc;
+}
+
+.sn-theme-dark .sn-icon {
+    background: color-mix(in srgb, var(--sn-accent) 20%, #151c2b);
+}
+
+/* =========================================
+   Responsive
+========================================= */
+
+@media (max-width: 480px) {
+    .sn-container {
+        width: calc(100vw - 24px);
+    }
+
+    .sn-top-left,
+    .sn-bottom-left {
+        left: 12px;
+    }
+
+    .sn-top-right,
+    .sn-bottom-right {
+        right: 12px;
+    }
+
+    .sn-top-left,
+    .sn-top-center,
+    .sn-top-right {
+        top: 12px;
+    }
+
+    .sn-bottom-left,
+    .sn-bottom-center,
+    .sn-bottom-right {
+        bottom: 12px;
+    }
+}
+
+/* =========================================
+   Reduced Motion
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .sn-toast,
+    .sn-close,
+    .sn-action {
+        transition: none !important;
+    }
+
+    .sn-toast {
+        transform: none !important;
+    }
+}
